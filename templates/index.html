@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodTrack | Capture Your Vibe</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>MoodTrack</h1>
+            <p id="current-date"></p>
+        </header>
+
+        <main>
+            <section class="mood-input-card glass-panel">
+                <h2>How are you feeling?</h2>
+                <div class="emoji-grid">
+                    <button class="mood-btn" data-mood="Amazing" data-color="#FFD700">🤩<span>Amazing</span></button>
+                    <button class="mood-btn" data-mood="Happy" data-color="#4CAF50">😊<span>Happy</span></button>
+                    <button class="mood-btn" data-mood="Neutral" data-color="#2196F3">😐<span>Neutral</span></button>
+                    <button class="mood-btn" data-mood="Sad" data-color="#607D8B">😔<span>Sad</span></button>
+                    <button class="mood-btn" data-mood="Stressed" data-color="#F44336">😫<span>Stressed</span></button>
+                </div>
+
+                <div class="note-input">
+                    <textarea id="mood-note" placeholder="Add a note about your day... (optional)"></textarea>
+                </div>
+
+                <button id="log-mood-btn" disabled>Log Mood</button>
+            </section>
+
+
+            <!-- Video Modal/Container -->
+            <div id="video-container" class="glass-panel"
+                style="display: none; text-align: center; margin-bottom: 20px;">
+                <video id="video-feed" width="300" height="225" autoplay muted></video>
+                <div style="margin-top: 10px;">
+                    <p id="status-text">Loading...</p>
+                    <button id="close-camera-btn" class="mood-btn" style="background: #F44336; margin-top: 10px;">Stop
+                        Camera</button>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-bottom: 20px;">
+                <button id="scan-face-btn" class="mood-btn"
+                    style="background: var(--accent-color); color: #1a1a2e; font-weight: 600;">Scan My Face 📸</button>
+            </div>
+
+            <section class="history-section">
+                <h3>Your Mood History</h3>
+                <div id="mood-history-list" class="mood-list">
+                    <!-- Moods will be injected here by JS -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Face API -->
+    <script src="{{ url_for('static', filename='js/face-api.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
